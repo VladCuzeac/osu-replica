@@ -1,0 +1,10 @@
+# Executables & compiled object files
+*.exe
+*.out
+*.app
+*.o
+*.obj
+
+# OS generated files
+Thumbs.db
+.DS_Store
