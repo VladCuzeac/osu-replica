@@ -69,17 +69,8 @@ The project requires a **C++17** compiler (`std::filesystem`, `std::clamp`) and 
 ### Using MinGW (`g++`)
 
 ```bash
-g++ -std=c++17 -O2 main.cpp Game.cpp Map.cpp -o Osu_Replica.exe \
-    -luser32 -lgdi32 -lopengl32 -lgdiplus -lShlwapi -ldwmapi -lwinmm \
-    -static-libgcc -static-libstdc++
+g++ main.cpp Game.cpp Map.cpp -o Osu_Replica.exe -luser32 -lgdi32 -lopengl32 -lgdiplus -lShlwapi -ldwmapi -lstdc++fs -std=c++17
 ```
-
-### Using Visual Studio (MSVC)
-
-1. Create an **Empty C++ Project** (`x64`).
-2. Add `main.cpp`, `Game.h`, `Game.cpp`, `Map.h`, `Map.cpp`, `olcPixelGameEngine.h`, and `miniaudio.h`.
-3. Under **Project Properties → C/C++ → Language**, set **C++ Language Standard** to **ISO C++17 (`/std:c++17`)**.
-4. Build in **Release** mode and run the executable from the root directory containing `maps/` and `sounds/`.
 
 ## Acknowledgments
 
