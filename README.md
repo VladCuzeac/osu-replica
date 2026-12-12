@@ -1,3 +1,5 @@
+- <img width="1060" height="712" alt="promo" src="https://github.com/user-attachments/assets/e8371fb5-d8f6-4de0-adf7-4e38b8870fe5" />
+
 # Osu_Replica
 
 A lightweight 2D rhythm game inspired by **osu!**, written in C++17 using [olcPixelGameEngine](https://github.com/OneLoneCoder/olcPixelGameEngine) for rendering/input and [miniaudio](https://github.com/mackron/miniaudio) for low-latency audio playback.
@@ -82,4 +84,5 @@ g++ -std=c++17 -O2 main.cpp Game.cpp Map.cpp -o Osu_Replica.exe \
 ## Acknowledgments
 
 - [olcPixelGameEngine](https://github.com/OneLoneCoder/olcPixelGameEngine) by Javidx9 (OneLoneCoder)
-- [miniaudio](https://github.com/mackron/miniaudio) by David Reid<img width="1060" height="712" alt="promo" src="https://github.com/user-attachments/assets/e8371fb5-d8f6-4de0-adf7-4e38b8870fe5" />
+- [miniaudio](https://github.com/mackron/miniaudio) by David Reid
+
