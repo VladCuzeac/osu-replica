@@ -21,11 +21,9 @@ void Map::Play_Hitsound(float x, float screen_width)
 
     ma_sound_set_volume(&snd, settings.Hitsound_Volume / 100.0f);
 
-    // Bit of stereo
     float pan = ((x / screen_width) * 2.0f - 1.0f) * 0.5f;
     ma_sound_set_pan(&snd, std::clamp(pan, -0.6f, 0.6f));
 
-    // 3. Variatie fina de pitch (0.98 - 1.02) pentru stream-uri naturale
     float pitch = 0.98f + (rand() % 5) * 0.01f;
     ma_sound_set_pitch(&snd, pitch);
 
@@ -160,7 +158,6 @@ void Map::Draw_Slider_Shape(std::list<Object>::iterator &s, olc::PixelGameEngine
     DrawThickCircle(s->start_x, s->start_y, Initial_Radius, settings.Colors[settings.Curent_Circle_Color], engine);
     DrawThickCircle(s->finish_x, s->finish_y, Initial_Radius, settings.Colors[settings.Curent_Circle_Color], engine);
 
-    //Triangles to hide half of the final circle
     olc::vf2d vect = olc::vf2d(s->finish_x - s->start_x, s->finish_y - s->start_y).norm();
     int outer_radius = Initial_Radius + 4;
     int inner_radius = Initial_Radius - 1;
@@ -232,7 +229,6 @@ void Map::Draw_Circle(std::list<Object>::iterator &obj, float fElapsedTime, int 
     float dist = std::hypot(mouse.x - obj->start_x, mouse.y - obj->start_y);
     bool inside = (dist <= Initial_Radius);
 
-    // Maximum accepted window for click
     float max_hit_window = settings.one_percent_accuracy * 23.0f;
     float min_radius = std::max(Initial_Radius * 0.45f, Initial_Radius - max_hit_window);
 
@@ -241,10 +237,9 @@ void Map::Draw_Circle(std::list<Object>::iterator &obj, float fElapsedTime, int 
         obj->last_seen = obj->curent_radius;
     }
 
-    // Valid click just for 1 object per frame and in accepted click range
     if(hit && inside && obj->curent_radius <= Initial_Radius + max_hit_window)
     {
-        hit = false; // Only 1 object is hit per frame
+        hit = false; 
         Check_Click(obj->start_x, obj->start_y, obj->curent_radius, engine);
         if(std::next(obj) != HitObject.end())
         {
@@ -254,7 +249,6 @@ void Map::Draw_Circle(std::list<Object>::iterator &obj, float fElapsedTime, int 
         return;
     }
 
-    // Relax Mode click when object disappear, with last seen position remembered at each frame
     if(settings.Relax_Mode && obj->curent_radius <= Initial_Radius)
     {
         Check_Click(obj->start_x, obj->start_y, obj->last_seen, engine);
@@ -266,7 +260,6 @@ void Map::Draw_Circle(std::list<Object>::iterator &obj, float fElapsedTime, int 
         return;
     }
 
-    // Disappear by itself is noting above happened
     if(obj->curent_radius <= min_radius)
     {
         Miss_Click(obj->start_x, obj->start_y);
@@ -305,7 +298,6 @@ void Map::Draw_Slider(std::list<Object>::iterator &obj, float fElapsedTime, int 
     float dist = std::hypot(mouse.x - travel_x, mouse.y - travel_y);
     bool inside = (dist <= Initial_Radius);
 
-    // Maximum accepted window for click
     float max_hit_window = settings.one_percent_accuracy * 23.0f;
     float min_radius = std::max(Initial_Radius * 0.45f, Initial_Radius - max_hit_window);
 
@@ -314,10 +306,9 @@ void Map::Draw_Slider(std::list<Object>::iterator &obj, float fElapsedTime, int 
         obj->last_seen = obj->curent_radius;
     }
 
-    // Valid click just for 1 object per frame and in accepted click range
     if(hit && inside && !obj->clicked && obj->curent_radius <= Initial_Radius + max_hit_window && obj->curent_radius >= min_radius)
     {
-        hit = false; // Click consumed
+        hit = false; 
         Check_Click(obj->start_x, obj->start_y, obj->curent_radius, engine);
         obj->clicked = 1;
     }
@@ -374,7 +365,7 @@ void Map::Miss_Click(int x, int y)
 
 void Map::Check_Click(int x, int y, float radius, olc::PixelGameEngine *engine)
 {
-    float diff = std::abs(radius - Initial_Radius); // Accepted range for click
+    float diff = std::abs(radius - Initial_Radius); 
 
     if(diff <= settings.one_percent_accuracy * 7.0f)
     {
@@ -407,7 +398,6 @@ bool Map::Map_Loader(float fElapsedTime, olc::PixelGameEngine *engine, int Scale
     engine->Clear(olc::BLACK);
     Curent_Time += fElapsedTime;
     
-    // For a short pause before starting map, so that player can prepare
     Draw_Game_Screen(engine, Scale);
     if(Curent_Time >= 0.0f)
     {
@@ -434,7 +424,7 @@ bool Map::Map_Loader(float fElapsedTime, olc::PixelGameEngine *engine, int Scale
             }
 
             if (is_first) break;
-            it = std::next(prev_it); // la următorul pas, --it îl va muta exact pe prev_it
+            it = std::next(prev_it);
         }
 
         for(auto it = Trace.begin(); it != Trace.end();)
